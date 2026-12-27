@@ -1,0 +1,69 @@
+:root {
+  --ink: #e9e5d6;
+  --muted: #a8a594;
+  --red: #e5382a;
+  --amber: #f2b233;
+  --panel: rgba(12, 14, 13, 0.9);
+  --display: Impact, 'Bahnschrift Condensed', 'Arial Narrow', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #050606; color: var(--ink); font: 16px/1.5 'Segoe UI', system-ui, sans-serif; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#vignette { position: fixed; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 180px 50px rgba(190, 15, 5, 0.75); }
+#hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 4px #000; }
+
+#timer-box { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); text-align: center; }
+#timer { font: 68px/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: 2px; }
+#timer-note { height: 20px; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: #9ed8a8; }
+.label { font-size: 14px; color: var(--ink); }
+.warn #timer { color: var(--amber); }
+.danger #timer { color: #ff5a48; }
+
+#stats { position: absolute; top: 20px; left: 24px; }
+#floor { font: 28px/1.2 var(--display); letter-spacing: 1px; }
+#locks, #clock { font-variant-numeric: tabular-nums; }
+#track { position: absolute; bottom: 30px; left: 50%; width: min(520px, 70vw); height: 4px; margin-left: calc(min(520px, 70vw) / -2); background: rgba(233, 229, 214, 0.35); border-radius: 2px; }
+.mark { position: absolute; top: -17px; font-size: 22px; line-height: 1; transform: translateX(-50%) scaleX(-1); }
+.mark.goal { left: 100%; }
+#cross { position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); }
+#prompt { position: absolute; top: 60%; left: 50%; transform: translateX(-50%); padding: 8px 16px; background: var(--panel); border-radius: 6px; white-space: nowrap; }
+#toast { position: absolute; top: 150px; left: 50%; transform: translateX(-50%); font: 38px/1.2 var(--display); letter-spacing: 1px; opacity: 0; white-space: nowrap; }
+#toast.show { animation: toast 1.8s ease-out; }
+#toast.good { color: #86e59a; }
+#toast.bad { color: #ff5a48; }
+@keyframes toast { 0% { opacity: 0; margin-top: 14px; } 12%, 70% { opacity: 1; margin-top: 0; } 100% { opacity: 0; } }
+kbd { display: inline-block; padding: 1px 8px; border-radius: 4px; background: var(--ink); color: #111; font: 600 13px/1.6 'Segoe UI', sans-serif; text-shadow: none; }
+
+#puzzle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -42%); width: min(560px, 92vw); padding: 26px 30px 20px; background: var(--panel); border-top: 4px solid var(--amber); border-radius: 6px; text-align: center; pointer-events: auto; text-shadow: none; }
+#puzzle.wrong { border-color: var(--red); }
+#puzzle-title { color: var(--amber); font-weight: 600; }
+#puzzle-question { margin: 10px 0 18px; font-size: 34px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+#puzzle-question.riddle { font-size: 22px; }
+#puzzle-input { width: 100%; padding: 10px; font: 600 24px 'Segoe UI', sans-serif; text-align: center; color: #111; background: var(--ink); border: 0; border-radius: 4px; }
+#puzzle-input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+#puzzle-input:disabled { background: #7d6460; }
+#puzzle-message { min-height: 28px; padding-top: 4px; color: #ff8172; }
+.keys { font-size: 14px; color: var(--muted); }
+
+.screen { position: fixed; inset: 0; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: safe center; gap: 14px; padding: 32px max(6vw, 24px); background: linear-gradient(90deg, rgba(4, 5, 5, 0.94) 0%, rgba(4, 5, 5, 0.75) 45%, rgba(4, 5, 5, 0.15) 100%); }
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 0.95; letter-spacing: 1px; }
+h1 { font-size: clamp(56px, 10vw, 128px); }
+h2 { font-size: clamp(48px, 8vw, 96px); }
+.lost h2 { color: var(--red); }
+.lead { margin: 0; font-size: 20px; }
+#end-tip { margin: 0; color: var(--muted); }
+#difficulties { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: 600 16px 'Segoe UI', sans-serif; color: var(--ink); background: rgba(233, 229, 214, 0.1); border: 2px solid transparent; border-radius: 6px; padding: 10px 18px; cursor: pointer; text-align: left; }
+button:hover { background: rgba(233, 229, 214, 0.2); }
+button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+button[aria-pressed='true'] { border-color: var(--amber); }
+button small { display: block; font-weight: 400; color: var(--muted); }
+.primary { background: var(--red); color: #fff; font-size: 22px; padding: 12px 44px; }
+.primary:hover { background: #f34c3d; }
+.how { margin: 8px 0 0; padding: 0; list-style: none; max-width: 560px; }
+.how li { margin: 6px 0; }
+.sliders { display: flex; flex-wrap: wrap; gap: 24px; color: var(--muted); }
+.sliders label { display: flex; align-items: center; gap: 10px; }
+.sliders input { accent-color: var(--amber); }
+@media (prefers-reduced-motion: reduce) { #toast.show { animation-timing-function: step-end; } }

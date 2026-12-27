@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zombie Escape</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧟</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="vignette"></div>
+
+    <div id="hud" hidden>
+      <div id="timer-box">
+        <div class="label">Zombies reach you in</div>
+        <div id="timer">00:20</div>
+        <div id="timer-note"></div>
+      </div>
+      <div id="stats">
+        <div id="floor"></div>
+        <div id="locks"></div>
+        <div id="clock"></div>
+      </div>
+      <div id="track">
+        <span id="mark-horde" class="mark">🧟</span>
+        <span id="mark-player" class="mark">🏃</span>
+        <span class="mark goal">🚁</span>
+      </div>
+      <div id="cross"></div>
+      <div id="prompt" hidden></div>
+      <div id="toast"></div>
+      <form id="puzzle" hidden autocomplete="off">
+        <div id="puzzle-title"></div>
+        <div id="puzzle-question"></div>
+        <input id="puzzle-input" aria-labelledby="puzzle-title puzzle-question" maxlength="30" spellcheck="false" />
+        <div id="puzzle-message" role="status"></div>
+        <div class="keys"><kbd>Enter</kbd> turn the key <kbd>Tab</kbd> give up and run</div>
+      </form>
+    </div>
+
+    <section id="menu" class="screen">
+      <h1>Zombie Escape</h1>
+      <p class="lead">Climb the building. Lock the doors. Reach the chopper.</p>
+      <div id="difficulties" role="group" aria-label="Difficulty"></div>
+      <button id="play" class="primary">Run</button>
+      <ul class="how">
+        <li><kbd>W A S D</kbd> run, <kbd>mouse</kbd> look around</li>
+        <li><kbd>E</kbd> after passing a door: shut it and solve a puzzle to lock it</li>
+        <li>A locked door holds the zombies for <b>20 seconds</b>. An open one barely slows them.</li>
+        <li>Zombies move at quarter speed while you solve.</li>
+      </ul>
+      <div class="sliders">
+        <label>Mouse <input id="sensitivity" type="range" min="0.3" max="2.5" step="0.1" /></label>
+        <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" /></label>
+      </div>
+    </section>
+
+    <section id="pause" class="screen" hidden>
+      <h2>Paused</h2>
+      <button id="resume" class="primary">Keep running</button>
+      <button id="quit">Quit to menu</button>
+    </section>
+
+    <section id="end" class="screen" hidden>
+      <h2 id="end-title"></h2>
+      <p id="end-detail" class="lead"></p>
+      <p id="end-tip"></p>
+      <button id="again" class="primary">Run again</button>
+      <button id="to-menu">Change difficulty</button>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
