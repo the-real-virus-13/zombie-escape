@@ -67,3 +67,4 @@ button small { display: block; font-weight: 400; color: var(--muted); }
 .sliders label { display: flex; align-items: center; gap: 10px; }
 .sliders input { accent-color: var(--amber); }
 @media (prefers-reduced-motion: reduce) { #toast.show { animation-timing-function: step-end; } }
+#play:disabled { opacity: 0.6; cursor: wait; }

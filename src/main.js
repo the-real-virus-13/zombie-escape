@@ -432,7 +432,8 @@ ui.$('puzzle').addEventListener('submit', (e) => {
   e.preventDefault();
   submitAnswer(ui.$('puzzle-input').value);
 });
-ui.$('play').onclick = startRun;
+// Disabled in index.html until the models have loaded.
+Object.assign(ui.$('play'), { onclick: startRun, disabled: false, textContent: 'Run' });
 ui.$('again').onclick = startRun;
 ui.$('resume').onclick = resume;
 ui.$('quit').onclick = toMenu;

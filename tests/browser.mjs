@@ -206,7 +206,13 @@ scenarios.production = async () => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  // A slow model download must not swallow the first click.
+  await page.route('**/zombie-*.glb', async (route) => {
+    await new Promise((done) => setTimeout(done, 1000));
+    await route.continue();
+  });
   await page.goto(site.resolvedUrls.local[0]);
+  assert.ok(await page.isDisabled('#play'), 'Run waits for the models');
   await page.click('#play');
   await page.waitForFunction(() => document.getElementById('clock').textContent >= '00:01');
   assert.ok(await page.locator('#timer').isVisible());

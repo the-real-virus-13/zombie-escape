@@ -31,4 +31,14 @@ Floors, zombie speed, head start, lock time and puzzle level are all in `src/con
 - `npm test`: rules, puzzles and balance
 - `npm run test:browser`: plays the game in headless Chromium (first run `npx playwright install chromium`)
 
-All models, textures and sounds are generated in code with Three.js and Web Audio. Each model is its own file in `src/models/`, so it can be replaced with a Blender export later.
+The chopper is a Blender model. `tools/blender/chopper.py` builds it and exports `src/assets/chopper.glb`:
+
+```
+blender --background --factory-startup --python tools/blender/chopper.py
+```
+
+To edit it by hand, open `tools/blender/chopper.blend` and export over the `.glb`. Running the script again overwrites both files.
+
+The zombie is a rigged Blender model, `src/assets/zombie.glb`, with `Run` and `Bang` animations. To change it, export over that file and keep the animation and material names.
+
+The building, its textures and all sounds are generated in code with Three.js and Web Audio.
